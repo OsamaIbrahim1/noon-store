@@ -39,7 +39,7 @@ export async function createIntention({ order, user }) {
     payment_methods: [Number(process.env.PAYMOB_INTEGRATION_ID)],
     // One line for the whole order: Paymob checks that items add up to `amount`,
     // and a coupon makes the real total differ from the sum of the item prices.
-    items: [{ name: `Order ${order._id}`, amount, description: "Noon Store order", quantity: 1 }],
+    items: [{ name: `Order ${order._id}`, amount, description: "Shopfront order", quantity: 1 }],
     billing_data: {
       first_name: firstName || "Customer",
       last_name: rest.join(" ") || "NA",

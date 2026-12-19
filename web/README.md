@@ -1,6 +1,6 @@
-# Noon Store: web
+# Shopfront: web
 
-React storefront for the [Noon Store API](../api). See the [root README](../README.md) for the full setup.
+React storefront for the [Shopfront API](../api). See the [root README](../README.md) for the full setup.
 
 ```bash
 cp .env.example .env     # REACT_APP_API_URL=http://localhost:3000

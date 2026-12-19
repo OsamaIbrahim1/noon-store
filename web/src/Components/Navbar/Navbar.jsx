@@ -45,7 +45,7 @@ export default function Navbar({ userData, logout }) {
 
     return <nav className="navbar app-navbar sticky-top navbar-expand-lg">
         <div className="container">
-            <Link className="navbar-brand brand-logo" to="/">Noon<span>.</span>Store</Link>
+            <Link className="navbar-brand brand-logo" to="/">Shop<span>.</span>front</Link>
 
             <button
                 className="navbar-toggler border-0"

@@ -20,7 +20,7 @@ const sendEmailService = async ({
     },
   });
   const info = await transporter.sendMail({
-    from: `"Noon Store" <${process.env.EMAIL}>`,
+    from: `"Shopfront" <${process.env.EMAIL}>`,
     to,
     subject,
     html: message,

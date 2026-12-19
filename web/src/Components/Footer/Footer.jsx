@@ -6,7 +6,7 @@ export default function Footer() {
         <div className="container py-5">
             <div className="row g-4">
                 <div className="col-lg-4">
-                    <div className="brand-logo text-white mb-2">Noon<span>.</span>Store</div>
+                    <div className="brand-logo text-white mb-2">Shop<span>.</span>front</div>
                     <p className="small mb-0" style={{ maxWidth: 320 }}>
                         Quality products, secure checkout and fast delivery across Egypt.
                     </p>
@@ -32,12 +32,12 @@ export default function Footer() {
                 <div className="col-6 col-lg-2">
                     <h6>Contact</h6>
                     <span className="small d-block">Cairo, Egypt</span>
-                    <span className="small d-block">support@noonstore.example</span>
+                    <span className="small d-block">support@shopfront.example</span>
                 </div>
             </div>
         </div>
         <div className="footer-bottom text-center py-3">
-            &copy; {new Date().getFullYear()} Noon Store. All rights reserved.
+            &copy; {new Date().getFullYear()} Shopfront. All rights reserved.
         </div>
     </footer>
 }

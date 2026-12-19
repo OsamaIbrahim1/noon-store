@@ -202,7 +202,7 @@ for (const route of routes) {
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "Noon Store API",
+    title: "Shopfront API",
     version: "2.0.0",
     description:
       "E-commerce REST API (Express, MongoDB, Stripe, Cloudinary).\n\n" +

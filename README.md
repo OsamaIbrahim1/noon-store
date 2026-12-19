@@ -1,8 +1,8 @@
-﻿# Noon Store: full-stack e-commerce (MERN + Stripe)
+﻿# Shopfront: full-stack e-commerce (MERN + Stripe)
 
 [![CI](https://github.com/OsamaIbrahim1/noon-store/actions/workflows/ci.yml/badge.svg)](https://github.com/OsamaIbrahim1/noon-store/actions/workflows/ci.yml)
 
-A Noon-style online store: product catalogue (categories → sub-categories → brands → products), cart, coupons, orders paid by **Stripe** or **Paymob** (local Egyptian payments) or cash on delivery, reviews, and an **admin dashboard**.
+An online store: product catalogue (categories → sub-categories → brands → products), cart, coupons, orders paid by **Stripe** or **Paymob** (local Egyptian payments) or cash on delivery, reviews, and an **admin dashboard**.
 
 | | |
 |---|---|

@@ -16,7 +16,7 @@ export default function AdminLayout() {
     <div className="d-flex admin-shell">
       <aside className="admin-sidebar p-3 d-flex flex-column">
         <Link to="/admin" className="brand-logo text-white mb-4 px-2">
-          Noon<span>.</span>Admin
+          Shopfront<span>.</span>Admin
         </Link>
         <nav className="nav flex-column gap-1">
           {links.map(({ to, label, icon, end }) => (
