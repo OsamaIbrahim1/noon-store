@@ -1,15 +1,25 @@
-﻿# Shopfront: full-stack e-commerce (MERN + Stripe)
+# Shopfront: full-stack e-commerce (MERN + Stripe)
 
 [![CI](https://github.com/OsamaIbrahim1/noon-store/actions/workflows/ci.yml/badge.svg)](https://github.com/OsamaIbrahim1/noon-store/actions/workflows/ci.yml)
 
 An online store: product catalogue (categories → sub-categories → brands → products), cart, coupons, orders paid by **Stripe** or **Paymob** (local Egyptian payments) or cash on delivery, reviews, and an **admin dashboard**.
+
+## Live demo
+
+- **Store:** https://noon-store-two.vercel.app
+- **API docs (Swagger):** https://noon-store.onrender.com/docs
+- **Demo customer:** `customer@noonstore.dev` / `Demo@12345`. You can also register your own account: on the demo, sign-up is auto-verified (no e-mail is sent).
+- **Payments:** Stripe runs in **test mode**. Pay with card `4242 4242 4242 4242`, any future date, any CVC. Cash on delivery works too.
+
+The demo runs on free tiers (Vercel, Render, MongoDB Atlas). The API sleeps when idle, so the first request after a pause can take about a minute.
+On the public demo, e-mail (password reset), Paymob and image uploads are turned off. The admin dashboard is not public; see the screenshots below.
 
 | | |
 |---|---|
 | **API** (`/api`) | Node.js, Express 4, MongoDB (Mongoose), JWT, Joi, Stripe, Cloudinary, Swagger UI, Vitest + Supertest |
 | **Web** (`/web`) | React 18, React Router 6 (hash router), Context API, Formik + Yup, Axios, Bootstrap 5 (storefront + admin dashboard at `/#/admin`) |
 
-> Live API docs: run the API and open **http://localhost:3000/docs** (Swagger UI, every endpoint documented and testable).
+> API docs: open **/docs** on the running API (locally http://localhost:3000/docs). Swagger UI, every endpoint documented and testable.
 
 ## Screenshots
 
@@ -129,7 +139,7 @@ Refunds for Paymob orders are done from the Paymob dashboard (Stripe refunds are
 - **Wishlist.** `GET/POST/DELETE /wishlist/:productId` for customers (adding is idempotent, 200 items max). Hearts on every product card, a wishlist page and a counter in the navbar.
 - **Login lockout.** Five wrong passwords lock that account for 15 minutes (`429` + `Retry-After`, `code: ACCOUNT_LOCKED`); a successful login resets the counter. `MAX_LOGIN_ATTEMPTS` and `LOGIN_LOCK_MINUTES` tune it. On top of the per-IP rate limit.
 - **Unverified accounts.** Logging in with the right password but an unconfirmed e-mail answers `403` with `code: EMAIL_NOT_VERIFIED`; the login page then explains it and offers *Resend confirmation e-mail* (`POST /auth/resendVerification`, same answer for unknown e-mails, rate limited).
-- **Local development.** Set `AUTO_VERIFY_EMAIL=true` in `api/.env` to skip the confirmation e-mail. Never enable it in production.
+- **Local development.** Set `AUTO_VERIFY_EMAIL=true` in `api/.env` to skip the confirmation e-mail. Also enabled on the public demo (which cannot send e-mail), so sign-ups work there without a confirmation link. For a real shop, leave it off and configure a transactional e-mail provider.
 
 ## Performance and operations
 
@@ -177,7 +187,6 @@ Full list with schemas and access rules: `/docs`.
 
 - JWT is kept in `localStorage` for simplicity; an httpOnly cookie plus CSRF protection would be the next hardening step.
 - The web app uses Create React App (no longer maintained); migrating to Vite is planned.
-- The dashboard does not manage coupons yet (the API does; use Swagger).
 - Paymob refunds are not automated; do them from the Paymob dashboard.
 - E-mail is sent through Gmail SMTP; for production a transactional provider (Resend, SES) would be better.
 
