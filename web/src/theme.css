@@ -650,3 +650,11 @@ a:hover {
 /* products page filters */
 .filters-card { position: sticky; top: 84px; }
 .page-link-main.active .page-link { background: var(--main-color); border-color: var(--main-color); color: #fff; }
+/* gallery controls inside the product card (slick puts them outside by default) */
+.card.overflow-hidden .slick-prev { left: 10px; z-index: 2; }
+.card.overflow-hidden .slick-next { right: 10px; z-index: 2; }
+.card.overflow-hidden .slick-dots { bottom: 10px; }
+.card.overflow-hidden .slick-dots li button:before { color: #fff; opacity: 0.7; }
+.card.overflow-hidden .slick-dots li.slick-active button:before { opacity: 1; }
+.card.overflow-hidden .slick-prev:before,
+.card.overflow-hidden .slick-next:before { color: #fff; text-shadow: 0 0 4px rgba(0,0,0,.6); }
